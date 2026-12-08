@@ -1,5 +1,5 @@
 {% set name = "trame-vtklocal" %}
-{% set version = "1.8.1" %}
+{% set version = "1.9.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/trame_vtklocal-{{ version }}.tar.gz
-  sha256: f8a23616364bf4b683a0113162a8b6a257ec29c85f6ef07d230b8b04875d1cc4
+  sha256: 0aa0fad6daea14a2b6da3b682b0b90f9369aace4934484b63ca9a7cbaf212def
 
 build:
   noarch: python
