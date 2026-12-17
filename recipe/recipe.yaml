@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "1.9.0"
+
+package:
+  name: trame-vtklocal
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/t/trame-vtklocal/trame_vtklocal-${{ version }}.tar.gz
+  sha256: 0aa0fad6daea14a2b6da3b682b0b90f9369aace4934484b63ca9a7cbaf212def
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - hatchling
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - packaging
+    - trame
+    - trame-common
+    # Upstream's optional "vtk" extra; only vtkmodules is needed, so vtk-base suffices
+    - vtk-base >=9.6.1
+
+tests:
+  - python:
+      imports:
+        - trame
+        - trame_vtklocal
+        # These import vtkmodules, so they check that vtk-base is sufficient
+        - trame_vtklocal.module
+        - trame_vtklocal.widgets.vtklocal
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/Kitware/trame-vtklocal
+  repository: https://github.com/Kitware/trame-vtklocal
+  summary: VTK Local Rendering using WASM
+  license: Apache-2.0
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - jourdain
+    - ayenpure
