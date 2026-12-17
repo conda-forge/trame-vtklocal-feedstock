@@ -9,6 +9,8 @@ Package license: Apache-2.0
 
 Summary: VTK Local Rendering using WASM
 
+Development: https://github.com/Kitware/trame-vtklocal
+
 Current build status
 ====================
 
